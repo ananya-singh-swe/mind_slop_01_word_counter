@@ -1,4 +1,7 @@
 # Word Counter
+Table of contents:
+- [Brain-Slop word-counter]
+- [Application Version 1 — Basic word counter] 
 
 ## What am I actually building here?
 Well, a word counter ofc. How else will I check if I am overexplaining... AGAIN??
@@ -21,3 +24,52 @@ I want a more complicated, a better wc than the one designed in shell to satisfy
 - Match the behaviour of wc -w.
 - Handle file input and errors.
 - Test against the actual Linux command.
+### Thought Process
+1. It needs a function that can read file from input char by char in a loop until EOF
+2. We keep a counter. Each word is defined as set of non-whitespace chars. We keep 2 boolean flag prevCharIsWS, currCharIsWS. Whenever prevCharIsWS = true && currCharIsWS is false, we increase counter by 1. For all other states, the counter remains same. ! Need to take care of first word, I will intialize prevCharIsWS = true by default to prevent that, and currCharIsWS = false (although this doesn't matter).
+3. Output the counter
+
+### Answering algorithm and design choice questions
+#### Q1. Explain what have I designed in 1 sentence?
+A state-based algorithm to count words based on prev and curr char.
+
+#### Q2. What strategies we have for implementing the word counter?
+Jump to: [What strategies we have?]
+
+##### Resources:
+[Go by Example: Reading Files](https://gobyexample.com/reading-files)
+
+##### Studying options to read file: 
+1. To open a file:
+- **os.Open(): (string) -> (*os.File, error)**: opens the file and returns a pointer to a file object.
+- **file.Close(): () -> error**: releases the open file resources.
+*! Resource leak*: The OS limits how many file descriptors a process can have open. Failing to close files can cause a "too many open files" error even if RAM is available.
+
+2. To read a file:
+- **os.ReadFile(): (string) -> ([]byte, error)**: opens the file, reads its entire contents into memory, and closes it.
+- **file.Read(): ([]byte) -> (int, error)**: reads bytes into a supplied buffer and returns the number of bytes read.
+- **file.Seek(): (int64, int) -> (int64, error)**: changes the current position in the file.
+- **bufio.NewReader(): (io.Reader) -> *bufio.Reader**: creates a buffered reader. Reads chunks of data into memory (default buffer size: 4096 B) that can be consumed in smaller portions, reducing underlying read operations and keeping memory consumption limited even for large files.
+- **bufio.NewScanner(): (io.Reader) -> *bufio.Scanner**: creates a scanner that reads a buffered input stream and divides it into meaningful chunks called tokens using a tokenization rule, such as ScanWords or ScanLines.
+
+Note: io.Reader is an interface representing a source of readable bytes. An *os.File implements this interface.
+
+##### What strategies we have? 
+1. Whole-File Reader: **os.ReadFile()**
+    Pros: simple, automatic opening and closing with full access to file contents. (Good for small files, worry free)
+    Cons: reads whole file at once, memory consumption grows with file size. (Bad for big files)
+
+2. Manual Reader: **os.Open() + file.Read()**
+   Pros: full control over buffer size and reading behaviour. (most freedom)
+   Cons: manual buffer management, error detection, word detection, file closing. (space for most errors)
+
+3. Buffered Reader: **os.Open() + bufio.NewReader()**
+    Pros: efficient buffer reading, automatic buffer management, flexible character processing. (medium freedom)
+    Cons: requires manual words detection and file closing. (medium space for errors)
+
+4. Scanner: **os.Open() + bufio.NewScanner()**
+    Pros: simple implementation, build-in tokenization rules, automatic buffer management, supports custom tokenization through SplitFunc. (lowest flexibility)
+    Cons: default maximum token size of 64KiB, less control over reading. (low space for errors)
+
+##### Decision for Version 1 - Basic Word Counter
+
