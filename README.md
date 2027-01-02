@@ -11,4 +11,4 @@ Then I figured I had a third option: become completely unserious and waste my an
 
 So obvious conclusion, I will do simple projects, and I love journalling and being expressive and overthinking so I will record all of that in README.md files. Idk what those README.md files are for, so journalling whatever I want it is.
 
-Read my unneccesar
+[Word Counter — Yet another episode of Brain Slop](word-counter.md)
