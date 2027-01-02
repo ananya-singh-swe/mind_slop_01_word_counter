@@ -11,8 +11,8 @@ OR
 
 - Option 2: pick up something impressive and godly complex, keep rage-prompting AI (best technique in my opinion) and then do your best to understand what AI did for you, followed by failing to explain what the hell is going on.
 
-Then I figured I had a third option: become completely unserious and waste my and your time. I love that. Because let's be honest everything is completely unserious and made up.
+Then I figured I had a third option: become completely unserious and waste my and your time. I love that.
 
-So obvious conclusion, I will do simple projects, and I love journalling and being expressive and overthinking so I will record all of that in README.md files. Idk what those README.md files are for, so journalling whatever I want it is.
+So obvious conclusion, I will do simple projects, and I love journalling and being expressive and overthinking so I will record all of that in .md files.
 
 [Word Counter — Yet another episode of Brain Slop](word-counter.md)
